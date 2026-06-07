@@ -1,0 +1,14 @@
+.dart_tool/
+.idea/
+android/.gradle/
+build/
+ios/.symlinks/
+ios/Pods/
+linux/flutter/ephemeral/
+macos/Flutter/ephemeral/
+windows/flutter/ephemeral/
+android/gradle/
+android/gradlew*
+ios/Flutter/ephemeral/
+ios/Runner.xcworkspace/xcuserdata/
+macos/Runner.xcworkspace/xcuserdata/
