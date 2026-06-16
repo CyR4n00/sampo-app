@@ -1,0 +1,3 @@
+## 2024-05-24 - AnimatedBuilder rebuild optimization
+**Learning:** In Flutter, using `AnimatedBuilder` without passing the static parts of the subtree to the `child` parameter causes the entire subtree to rebuild on every animation tick (e.g., 60fps). This can lead to significant CPU and battery usage if the subtree is complex. Also, pending timers (like infinite animation loops) can cause `flutter test` to fail if not explicitly disabled or handled for test environments using `bool.hasEnvironment('FLUTTER_TEST')`.
+**Action:** Always check if `AnimatedBuilder` can use the `child` parameter for static widget subtrees. Ensure infinite loops or timers are conditionally disabled when running widget tests to avoid `pumpAndSettle` timeouts or pending timer exceptions.
