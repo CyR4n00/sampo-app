@@ -1,0 +1,4 @@
+## 2024-05-24 - [CRITICAL] Hardcoded API Keys in `main.dart`
+**Vulnerability:** The application initializes `AiMusicGenerator` with placeholder/hardcoded API keys directly in the source code (`YOUR_GEMINI_API_KEY_HERE`, `YOUR_MUSIC_API_KEY_HERE`). If someone were to commit the actual keys to replace these placeholders, they would be leaked in version control.
+**Learning:** Hardcoded credentials are a critical security risk. They can be easily extracted from public or private repositories, leading to unauthorized use of services and potential data breaches.
+**Prevention:** Store sensitive information like API keys in environment variables or configuration files that are excluded from version control (e.g., using a `.env` file and the `flutter_dotenv` package, or `String.fromEnvironment`).
