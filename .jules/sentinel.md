@@ -1,0 +1,5 @@
+## 2024-03-24 - [CRITICAL] Prevent Hardcoded Secrets in Flutter
+
+**Vulnerability:** API keys (Gemini, MusicGen) were hardcoded in `lib/main.dart` with placeholders instructing users to insert their real keys directly into the source code (`YOUR_GEMINI_API_KEY_HERE`). This creates a critical risk of users accidentally committing and exposing their API keys to version control.
+**Learning:** In Flutter, secrets should never be hardcoded or pasted into the source files. The architecture should rely on compile-time environment variables or external configuration to prevent source code pollution.
+**Prevention:** Always use `const String.fromEnvironment('API_KEY_NAME', defaultValue: '')` to securely inject secrets at compile time using the `--dart-define` flag (e.g., `flutter run --dart-define=GEMINI_API_KEY=my_secret_key`). Update documentation and scripts to enforce this pattern instead of instructing users to modify code.
