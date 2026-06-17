@@ -1,0 +1,3 @@
+## 2024-06-17 - Flutter AnimatedBuilder Rebuild Optimization
+**Learning:** In Flutter, using `AnimatedBuilder` without passing the non-animating parts of the widget tree to the `child` parameter causes the entire subtree inside the `builder` function to be unnecessarily rebuilt on every single animation frame (e.g., 60 times a second). This is a critical Flutter-specific performance anti-pattern.
+**Action:** Always extract the static (non-animating) portion of the widget tree, pass it into the `child` argument of `AnimatedBuilder` (or `AnimatedWidget`), and reference that `child` inside the `builder` callback. This restricts rebuilds only to the widget directly affected by the animation (like a `Transform`).
