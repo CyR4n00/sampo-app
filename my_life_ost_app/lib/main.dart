@@ -236,7 +236,29 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.library_music_outlined,
+                            size: 48,
+                            color: Colors.grey.shade400,
+                            semanticLabel: '記録がありません',
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'まだ今日の記録がありません。\n上のボタンから気分を選んでみましょう！',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.grey.shade500, height: 1.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
