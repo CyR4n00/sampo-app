@@ -7,7 +7,7 @@ class AiMusicGenerator {
   // Replace with actual Suno or Replicate API key
   final String musicApiKey;
 
-  AiMusicGenerator({required this.geminiApiKey, required this.musicApiKey});
+  const AiMusicGenerator({required this.geminiApiKey, required this.musicApiKey});
 
   /// 1. 感情リストからGeminiを使って音楽プロンプトを生成する
   Future<String> generateMusicPrompt(List<String> emotions) async {
