@@ -1,0 +1,4 @@
+## 2026-06-20 - [CRITICAL] Prevent Hardcoded Secrets via Dart Environments
+**Vulnerability:** API keys (Gemini API key, Music API key) were hardcoded directly in the Dart source code (`lib/main.dart`) via explicit placeholder strings and instructions in `README.md` encouraged users to replace them directly in the codebase.
+**Learning:** Hardcoding secrets directly into Dart files risks accidental commit of API keys to version control systems like git, which is a major security vulnerability (credential leakage).
+**Prevention:** Use `String.fromEnvironment()` in Dart to read secrets at compile-time and inject them securely using the `--dart-define` flag during build/run (e.g., `flutter run --dart-define=GEMINI_API_KEY="..."`). This ensures secrets stay out of the source code and configuration files.
