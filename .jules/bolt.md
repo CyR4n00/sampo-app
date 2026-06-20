@@ -1,0 +1,3 @@
+## 2024-06-20 - [AnimatedBuilder Rebuild Optimization]
+**Learning:** In Flutter, `AnimatedBuilder` re-evaluates its `builder` function on every animation tick (e.g., 60 times a second). If an expensive subtree (like a complex character widget with gradients, stacks, and paths) is generated entirely within the `builder` callback, it causes unnecessary rebuilds and impacts layout performance, especially for continuous loops like breathing animations.
+**Action:** Always pre-build the static/non-animated parts of the UI and pass them as the `child` parameter to `AnimatedBuilder`. Then, in the `builder` callback, use that pre-built `child` (e.g., inside a `Transform`) so only the transform is updated, skipping the subtree rebuilds.
