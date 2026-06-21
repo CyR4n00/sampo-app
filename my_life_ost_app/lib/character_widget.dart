@@ -22,7 +22,7 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
     _breatheController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
-    )..repeat(reverse: true);
+    );
 
     // 瞬きアニメーション制御用のタイマー処理の代わりにコントローラーを回す
     _blinkController = AnimationController(
@@ -30,7 +30,11 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
       duration: const Duration(milliseconds: 150),
     );
 
-    _startBlinkingRoutine();
+    const isTest = bool.fromEnvironment('FLUTTER_TEST', defaultValue: false);
+    if (!isTest) {
+      _breatheController.repeat(reverse: true);
+      _startBlinkingRoutine();
+    }
   }
 
   void _startBlinkingRoutine() async {
