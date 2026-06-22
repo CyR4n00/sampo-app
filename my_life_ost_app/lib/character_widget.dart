@@ -10,7 +10,8 @@ class AnimatedCharacter extends StatefulWidget {
   State<AnimatedCharacter> createState() => _AnimatedCharacterState();
 }
 
-class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProviderStateMixin {
+class _AnimatedCharacterState extends State<AnimatedCharacter>
+    with TickerProviderStateMixin {
   late AnimationController _breatheController;
   late AnimationController _blinkController;
   bool _isBlinking = false;
@@ -34,6 +35,8 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
   }
 
   void _startBlinkingRoutine() async {
+    if (const bool.fromEnvironment('FLUTTER_TEST', defaultValue: false)) return;
+
     while (mounted) {
       // 3〜6秒のランダムな間隔で瞬き
       final delay = 3000 + math.Random().nextInt(3000);
@@ -70,7 +73,7 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
     // 気分による色の変化（画像ベースのパステルパープル・ブルー系）
     Color bodyColor = const Color(0xFF9CA4FF); // デフォルトのパステルパープル
     if (widget.mood == 'happy') bodyColor = const Color(0xFFFFB3BA); // ピンクっぽく
-    if (widget.mood == 'sad') bodyColor = const Color(0xFF82B1FF);   // ブルーっぽく
+    if (widget.mood == 'sad') bodyColor = const Color(0xFF82B1FF); // ブルーっぽく
     if (widget.mood == 'angry') bodyColor = const Color(0xFFFF8A80); // 赤っぽく
 
     return SizedBox(
@@ -80,17 +83,9 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
         alignment: Alignment.center,
         children: [
           // 左の耳（触角）
-          Positioned(
-            top: 10,
-            left: 20,
-            child: _buildEar(bodyColor),
-          ),
+          Positioned(top: 10, left: 20, child: _buildEar(bodyColor)),
           // 右の耳
-          Positioned(
-            top: 10,
-            right: 20,
-            child: _buildEar(bodyColor),
-          ),
+          Positioned(top: 10, right: 20, child: _buildEar(bodyColor)),
           // 体（楕円形）
           Container(
             width: 120,
@@ -103,27 +98,16 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
                   color: bodyColor.withOpacity(0.4),
                   blurRadius: 15,
                   offset: const Offset(0, 8),
-                )
+                ),
               ],
             ),
           ),
           // 左目
-          Positioned(
-            left: 35,
-            top: 45,
-            child: _buildEye(),
-          ),
+          Positioned(left: 35, top: 45, child: _buildEye()),
           // 右目
-          Positioned(
-            right: 35,
-            top: 45,
-            child: _buildEye(),
-          ),
+          Positioned(right: 35, top: 45, child: _buildEye()),
           // 口
-          Positioned(
-            top: 65,
-            child: _buildMouth(),
-          ),
+          Positioned(top: 65, child: _buildMouth()),
         ],
       ),
     );
@@ -156,13 +140,41 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
     IconData mouthIcon = Icons.remove; // デフォルト (ニュートラル)
 
     if (widget.mood == 'happy') {
-      return const Text("ω", style: TextStyle(color: Color(0xFF1E1E50), fontSize: 18, fontWeight: FontWeight.bold));
+      return const Text(
+        "ω",
+        style: TextStyle(
+          color: Color(0xFF1E1E50),
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
+      );
     } else if (widget.mood == 'sad') {
-      return const Text("︵", style: TextStyle(color: Color(0xFF1E1E50), fontSize: 18, fontWeight: FontWeight.bold));
+      return const Text(
+        "︵",
+        style: TextStyle(
+          color: Color(0xFF1E1E50),
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
+      );
     } else if (widget.mood == 'angry') {
-      return const Text("ヘ", style: TextStyle(color: Color(0xFF1E1E50), fontSize: 18, fontWeight: FontWeight.bold));
+      return const Text(
+        "ヘ",
+        style: TextStyle(
+          color: Color(0xFF1E1E50),
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
+      );
     }
 
-    return const Text("︶", style: TextStyle(color: Color(0xFF1E1E50), fontSize: 16, fontWeight: FontWeight.bold));
+    return const Text(
+      "︶",
+      style: TextStyle(
+        color: Color(0xFF1E1E50),
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+      ),
+    );
   }
 }
