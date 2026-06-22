@@ -1,0 +1,3 @@
+## 2024-05-24 - Flutter Accessibility & Layout Considerations
+**Learning:** In Flutter, informative empty states should be wrapped in scrollable boundaries (`SingleChildScrollView` inside `Expanded`) to prevent `RenderFlex` overflow errors on small viewports or during testing, and disabled buttons require clear communication (like `Tooltip`) explaining *why* they are disabled. Semantic labels are crucial for standalone icons.
+**Action:** Always wrap dynamically expanding/collapsing empty states in scrollable views in Flutter, use `Tooltip` for disabled buttons, and apply `semanticLabel` to informative standalone icons.
