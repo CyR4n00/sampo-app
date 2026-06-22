@@ -1,0 +1,3 @@
+## 2024-10-25 - Flutter AnimatedBuilder Rebuild Optimization
+**Learning:** Calling a widget builder function (like `_buildCharacterBody()`) directly inside the `builder` of an `AnimatedBuilder` causes the entire widget sub-tree to rebuild on every animation frame (e.g., 60fps), leading to unnecessary CPU and memory usage, especially for complex widgets.
+**Action:** Always pass the static, non-animating parts of the widget tree as the `child` argument to `AnimatedBuilder`. Use the `child` parameter provided in the `builder` callback instead of recreating the widgets. This ensures only the specifically animating properties (like `Transform`) are updated per frame.
