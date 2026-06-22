@@ -20,6 +20,10 @@ echo [INFO] Starting the Flutter app in Chrome for quick preview...
 echo [INFO] Note: Some features like native iOS widgets will not work in the web preview.
 echo.
 
-call flutter run -d chrome
+:: Set your Gemini API key here
+set GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+set MUSIC_API_KEY=YOUR_MUSIC_API_KEY_HERE
+
+call flutter run -d chrome --dart-define=GEMINI_API_KEY="%GEMINI_API_KEY%" --dart-define=MUSIC_API_KEY="%MUSIC_API_KEY%"
 
 pause
