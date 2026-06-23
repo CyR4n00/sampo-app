@@ -33,7 +33,9 @@ class MyLifeOstApp extends StatelessWidget {
             backgroundColor: const Color(0xFF8B93FF),
             foregroundColor: Colors.white,
             elevation: 0,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(30),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
           ),
         ),
@@ -63,8 +65,15 @@ class _HomePageState extends State<HomePage> {
   bool isGeneratingVideo = false;
 
   final aiGenerator = AiMusicGenerator(
-    geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE',
-    musicApiKey: 'YOUR_MUSIC_API_KEY_HERE'
+    // 🛡️ Sentinel: SECURE - Loaded via --dart-define, prevents hardcoding secrets
+    geminiApiKey: const String.fromEnvironment(
+      'GEMINI_API_KEY',
+      defaultValue: '',
+    ),
+    musicApiKey: const String.fromEnvironment(
+      'MUSIC_API_KEY',
+      defaultValue: '',
+    ),
   );
   final videoGenerator = VideoGenerator();
 
@@ -79,9 +88,7 @@ class _HomePageState extends State<HomePage> {
     // 記録した気分の件数をiOSウィジェットに保存
     await HomeWidget.saveWidgetData<int>('moodCount', todayEmotions.length);
     // iOS側のWidgetを更新させる
-    await HomeWidget.updateWidget(
-      iOSName: 'MyLifeOSTWidget',
-    );
+    await HomeWidget.updateWidget(iOSName: 'MyLifeOSTWidget');
   }
 
   // --- アクション ---
@@ -119,10 +126,11 @@ class _HomePageState extends State<HomePage> {
       final musicUrl = await aiGenerator.generateMusic(prompt);
       if (!mounted) return;
       setState(() => generatedMusicUrl = musicUrl);
-
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error: $e")));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Error: $e")));
       setState(() => _currentMood = 'sad');
     } finally {
       if (mounted) {
@@ -141,17 +149,21 @@ class _HomePageState extends State<HomePage> {
 
     try {
       final dummyImageUrl = "assets/default_background.jpg";
-      final videoFile = await videoGenerator.generateVideo(generatedMusicUrl!, dummyImageUrl);
+      final videoFile = await videoGenerator.generateVideo(
+        generatedMusicUrl!,
+        dummyImageUrl,
+      );
 
       if (!mounted) return;
       setState(() => generatedVideoFile = videoFile);
 
       final xFile = XFile(videoFile.path);
       await Share.shareXFiles([xFile], text: '今日の私のOSTです。 #MyLifeOST');
-
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error: $e")));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Error: $e")));
     } finally {
       if (mounted) {
         setState(() => isGeneratingVideo = false);
@@ -172,7 +184,13 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
-        title: const Text('My Life OST', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF5A62D6))),
+        title: const Text(
+          'My Life OST',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: Color(0xFF5A62D6),
+          ),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
@@ -189,15 +207,29 @@ class _HomePageState extends State<HomePage> {
 
               Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
-                      BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4))
-                    ]
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
-                  child: const Text('やあ。今はどんな気分？', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF5A62D6))),
+                  child: const Text(
+                    'やあ。今はどんな気分？',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF5A62D6),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 32),
@@ -217,19 +249,35 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 30),
 
               if (todayEmotions.isNotEmpty) ...[
-                const Text('今日の記録', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black45)),
+                const Text(
+                  '今日の記録',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black45,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Expanded(
                   child: Container(
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                     child: ListView.separated(
                       padding: const EdgeInsets.all(16),
                       itemCount: todayEmotions.length,
-                      separatorBuilder: (context, index) => const Divider(color: Color(0xFFF0F0F0)),
+                      separatorBuilder: (context, index) =>
+                          const Divider(color: Color(0xFFF0F0F0)),
                       itemBuilder: (context, index) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 4.0),
-                          child: Text(todayEmotions[index], style: const TextStyle(fontSize: 15, color: Color(0xFF4A4A4A))),
+                          child: Text(
+                            todayEmotions[index],
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Color(0xFF4A4A4A),
+                            ),
+                          ),
                         );
                       },
                     ),
@@ -242,34 +290,81 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 20),
 
               if (isGeneratingMusic)
-                 const Center(child: Column(
-                   children: [
-                     CircularProgressIndicator(color: Color(0xFF8B93FF)),
-                     SizedBox(height: 16),
-                     Text('曲を生成しています...\n（1日の思い出を編み込み中）', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54))
-                   ],
-                 ))
+                const Center(
+                  child: Column(
+                    children: [
+                      CircularProgressIndicator(color: Color(0xFF8B93FF)),
+                      SizedBox(height: 16),
+                      Text(
+                        '曲を生成しています...\n（1日の思い出を編み込み中）',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.black54),
+                      ),
+                    ],
+                  ),
+                )
               else if (generatedMusicUrl != null) ...[
                 Container(
                   padding: const EdgeInsets.all(20.0),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4))]),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
                   child: Column(
                     children: [
-                      const Icon(Icons.music_note_rounded, size: 40, color: Color(0xFF8B93FF)),
+                      const Icon(
+                        Icons.music_note_rounded,
+                        size: 40,
+                        color: Color(0xFF8B93FF),
+                      ),
                       const SizedBox(height: 8),
-                      const Text('🎉 あなたのOSTが完成しました', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      const Text(
+                        '🎉 あなたのOSTが完成しました',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          TextButton.icon(onPressed: openMusicUrl, icon: const Icon(Icons.play_circle_fill, color: Color(0xFF8B93FF)), label: const Text('聴く', style: TextStyle(color: Color(0xFF8B93FF)))),
+                          TextButton.icon(
+                            onPressed: openMusicUrl,
+                            icon: const Icon(
+                              Icons.play_circle_fill,
+                              color: Color(0xFF8B93FF),
+                            ),
+                            label: const Text(
+                              '聴く',
+                              style: TextStyle(color: Color(0xFF8B93FF)),
+                            ),
+                          ),
                           ElevatedButton.icon(
-                            onPressed: isGeneratingVideo ? null : createAndShareVideo,
-                            icon: isGeneratingVideo ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Icon(Icons.ios_share),
+                            onPressed: isGeneratingVideo
+                                ? null
+                                : createAndShareVideo,
+                            icon: isGeneratingVideo
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Icon(Icons.ios_share),
                             label: Text(isGeneratingVideo ? '作成中...' : 'シェア'),
                           ),
                         ],
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -277,9 +372,14 @@ class _HomePageState extends State<HomePage> {
                 ElevatedButton(
                   onPressed: todayEmotions.isNotEmpty ? generateOST : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    backgroundColor: todayEmotions.isNotEmpty
+                        ? const Color(0xFF8B93FF)
+                        : Colors.grey.shade300,
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    '今日を締めくくる（OST生成）',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ],
               const SizedBox(height: 30),
@@ -296,8 +396,17 @@ class _HomePageState extends State<HomePage> {
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(20)),
-        child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF4A4A4A))),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF4A4A4A),
+          ),
+        ),
       ),
     );
   }
