@@ -1,0 +1,4 @@
+## 2024-05-18 - Hardcoded API Keys in `main.dart`
+**Vulnerability:** Hardcoded API keys (`GEMINI_API_KEY` and `MUSIC_API_KEY`) were found directly in the source code of `lib/main.dart` when instantiating `AiMusicGenerator`.
+**Learning:** These keys were placed directly in the source code, potentially exposing sensitive credentials if the repository were ever made public or accessed by unauthorized individuals.
+**Prevention:** To prevent this, always load API keys securely at compile-time using `const String.fromEnvironment('KEY_NAME', defaultValue: '')`. These values can then be passed to the build/run commands using the `--dart-define` flag (e.g., `flutter run --dart-define=GEMINI_API_KEY=your_key --dart-define=MUSIC_API_KEY=your_key`).
