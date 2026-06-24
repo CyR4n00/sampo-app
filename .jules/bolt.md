@@ -1,0 +1,3 @@
+## 2024-06-24 - [Flutter `AnimatedBuilder` Optimization]
+**Learning:** In Flutter, using `AnimatedBuilder` with complex static child widgets inside the `builder` function causes the entire subtree to rebuild on every animation tick.
+**Action:** Always extract the static parts of the animated widget tree and pass them via the `child` parameter of `AnimatedBuilder`. Use this `child` argument within the `builder` function so that only the animating parts are rebuilt frame-by-frame, improving performance by avoiding needless re-renders of static content.
