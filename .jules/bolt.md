@@ -1,0 +1,3 @@
+## 2026-06-25 - Prevent Unnecessary Widget Rebuilds in AnimatedBuilder
+**Learning:** In Flutter, building static widget trees inside the `builder` parameter of an `AnimatedBuilder` causes the entire tree to be rebuilt on every single animation frame, wasting CPU cycles and leading to jank.
+**Action:** Always extract the static, non-animating parts of the widget tree and pass them into the `child` parameter of the `AnimatedBuilder`. Then, reference that `child` within the `builder` function. This guarantees the static parts are built only once and merely transformed or re-composited during the animation.
