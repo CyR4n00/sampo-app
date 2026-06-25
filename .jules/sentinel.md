@@ -1,0 +1,4 @@
+## 2024-06-25 - Hardcoded API Keys in Source Code
+**Vulnerability:** API keys for Gemini and Music generation were hardcoded directly as string literals in `lib/main.dart` (`'YOUR_GEMINI_API_KEY_HERE'`). In a real application, committing secrets directly to source control is a critical security risk.
+**Learning:** The project's documentation previously encouraged developers to hardcode keys for local testing, which can accidentally leak secrets into version control. Flutter provides a safe mechanism to pass environment variables at compile time.
+**Prevention:** Always use `const String.fromEnvironment('KEY_NAME', defaultValue: '')` to load secrets in Dart code. During builds or runs, pass these secrets using the CLI argument `--dart-define=KEY_NAME="value"`. Never hardcode secrets in source files or commit them to the repository.
