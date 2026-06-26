@@ -236,7 +236,31 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(height: 40),
+                          const Icon(
+                            Icons.sentiment_neutral_rounded,
+                            size: 48,
+                            color: Colors.black26,
+                            semanticLabel: '記録がない状態のアイコン',
+                          ),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'まだ記録がありません\n上のボタンから今の気分を選んでください',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.black45),
+                          ),
+                          const SizedBox(height: 40),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -274,12 +298,15 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                Tooltip(
+                  message: todayEmotions.isEmpty ? 'まずは気分を選択して記録を追加してください' : '',
+                  child: ElevatedButton(
+                    onPressed: todayEmotions.isNotEmpty ? generateOST : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    ),
+                    child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ],
               const SizedBox(height: 30),
