@@ -1,0 +1,3 @@
+## 2024-06-27 - Flutter Empty States and Tooltips Accessibility
+**Learning:** Using `Spacer()` for empty states leaves users without guidance and can cause layout issues. Wrapping disabled Flutter buttons in `Tooltip` explicitly conveys the "why" and assists screen readers effectively. Moreover, many dynamic Flutter elements like `CircularProgressIndicator` miss `semanticsLabel` natively.
+**Action:** Always prefer `SingleChildScrollView` containing an instructive `Column` with semantic icons over `Spacer()` for empty UI areas. For disabled buttons, enforce `Tooltip` wrapper with descriptive explanation, and actively add semantic labels to loading indicators and icons.
