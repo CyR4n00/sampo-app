@@ -1,0 +1,3 @@
+## 2024-06-12 - Prevent Needless Rebuilds in AnimatedBuilder
+**Learning:** In Flutter, `AnimatedBuilder` rebuilds its inner widget tree on every single animation frame. If a portion of that widget tree is static (like `_buildCharacterBody()` was during the breathing animation), rebuilding it continuously is a major performance bottleneck, wasting CPU cycles on traversing and allocating identical widgets.
+**Action:** Always extract the static, non-animating parts of the widget tree and pass them via the `child` parameter of `AnimatedBuilder`. Then, use that `child` within the `builder` function. This guarantees the static parts are only built once, even while the animation runs continuously.
