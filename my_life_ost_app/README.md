@@ -12,15 +12,9 @@ iPhone用のアプリ（.ipa）を作るにはクラウドサービス（Codemag
 * **Google Chrome**: 普段お使いのChromeブラウザ。
 * **Gemini API Key**: [Google AI Studio](https://aistudio.google.com/) から無料で取得できます。
 
-### 2. APIキーの設定
-`lib/main.dart` の50行目付近にある以下の部分に、取得したGeminiのAPIキーを入力して上書き保存してください。
-
-```dart
-  final aiGenerator = AiMusicGenerator(
-    geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE', // <-- ここをご自身のキーに書き換える
-    musicApiKey: 'YOUR_MUSIC_API_KEY_HERE'
-  );
-```
+### 2. APIキーの準備
+取得したGeminiのAPIキーを手元に控えておいてください。
+ソースコードに直接キーを書き込むことはセキュリティ上危険なため、起動時に環境変数として渡す仕組みになっています。
 
 ### 3. 起動バッチファイルの実行
 フォルダの中にある **`run_web_test.bat`** というファイルをダブルクリックしてください。
