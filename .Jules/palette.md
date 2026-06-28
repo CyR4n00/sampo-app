@@ -1,0 +1,3 @@
+## 2024-06-28 - Informative Empty States and Disabled Actions
+**Learning:** In the OST app, displaying a completely blank area (or using a Spacer) when there are no logged emotions leaves users without guidance. Also, a disabled "Generate OST" button with no explanation causes confusion. Empty lists and disabled buttons in this specific context need explicit instruction on how to proceed.
+**Action:** When creating potentially empty list views or disabled primary actions, ensure the empty state includes a helpful message and icon (wrapped in a `SingleChildScrollView` to prevent layout overflow), and wrap disabled buttons in a `Tooltip` explaining the required condition.
