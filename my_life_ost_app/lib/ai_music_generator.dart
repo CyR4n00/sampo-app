@@ -11,9 +11,13 @@ class AiMusicGenerator {
 
   /// 1. 感情リストからGeminiを使って音楽プロンプトを生成する
   Future<String> generateMusicPrompt(List<String> emotions) async {
-    final model = GenerativeModel(model: 'gemini-1.5-flash', apiKey: geminiApiKey);
+    final model = GenerativeModel(
+      model: 'gemini-1.5-flash',
+      apiKey: geminiApiKey,
+    );
 
-    final prompt = """
+    final prompt =
+        """
 あなたはプロの音楽プロデューサーです。
 以下の1日の感情の変化リストをもとに、30秒のインストゥルメンタル楽曲（BGM）を生成するための、
 AI音楽生成エンジン（例: Suno, MusicGen）向けの英語のプロンプトを作成してください。
