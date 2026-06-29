@@ -1,0 +1,3 @@
+## 2024-05-17 - Prevent Test Overflows & Clarify Disabled States
+**Learning:** Empty states using `Spacer()` can cause `RenderFlex` layout overflow errors during Flutter widget testing on small viewports. Furthermore, disabled interactive elements (like buttons) without explanatory text can confuse users about why an action is unavailable.
+**Action:** Always wrap scrollable or expandable UI elements (like empty states) in a `SingleChildScrollView` to prevent test overflows. Additionally, provide an explanatory `Tooltip` or helper text for disabled buttons to improve accessibility and user experience.
