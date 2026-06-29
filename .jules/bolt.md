@@ -1,0 +1,3 @@
+## 2024-05-24 - AnimatedBuilder Performance Optimization in Flutter
+**Learning:** Extracting static components of a widget tree and passing them via the `child` parameter of an `AnimatedBuilder` prevents the entire static sub-tree from being needlessly rebuilt on every frame of the animation.
+**Action:** When implementing continuous animations (like breathing or pulsing) using `AnimatedBuilder`, always identify the static portion of the UI and pass it to the `builder` via the `child` argument instead of recreating it inside the `builder` closure.
