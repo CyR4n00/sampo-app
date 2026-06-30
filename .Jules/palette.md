@@ -1,0 +1,3 @@
+## 2024-06-30 - Prevent RenderFlex overflow on empty states
+**Learning:** Wrapping scrollable or expandable UI elements (like empty states) in a `SingleChildScrollView` within an `Expanded` widget is crucial for preventing layout overflow errors, especially during widget testing on small viewports in this Flutter app. Relying on `Spacer()` can cause issues.
+**Action:** Always wrap empty state visual elements (text, icons) in a `SingleChildScrollView` (and typically within `Expanded` or `Flexible` if it fills remaining space) rather than simply using `Spacer()` or unconstrained widgets to ensure robust layout on smaller screens.
