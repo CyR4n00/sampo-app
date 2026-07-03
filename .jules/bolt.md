@@ -1,0 +1,3 @@
+## 2024-05-18 - AnimatedBuilder rebuild optimization
+**Learning:** In Flutter, `AnimatedBuilder` rebuilds its inner widget tree on every frame of the animation controller it observes. If the inner widget tree contains complex static widgets, building them repeatedly consumes CPU resources unnecessarily.
+**Action:** Extract the static, non-animated parts of the widget tree and pass them via the `child` parameter of `AnimatedBuilder`. Then, in the `builder` function, use the passed `child` instead of instantiating the widgets again, ensuring that only the transforming logic is executed per frame.
