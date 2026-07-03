@@ -1,0 +1,3 @@
+## 2024-07-03 - Accessible Empty States & Disabled Actions
+**Learning:** During widget testing on small viewports, empty states utilizing `Spacer()` can cause `RenderFlex` overflow errors. Furthermore, disabling main action buttons without explanation hinders accessibility and user understanding.
+**Action:** Always wrap expandable/scrollable UI elements (like informative empty states) in a `SingleChildScrollView` within an `Expanded` widget to ensure robust responsiveness. Additionally, always provide a `Tooltip` (or helper text) for disabled main action buttons to explain the requirements to activate them.
