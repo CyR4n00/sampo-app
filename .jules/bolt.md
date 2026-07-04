@@ -1,0 +1,3 @@
+## 2026-07-04 - AnimatedBuilder Rebuild Optimizations
+**Learning:** Static widgets inside an `AnimatedBuilder`'s builder function are needlessly rebuilt every frame. This can be a significant performance bottleneck in Flutter, especially for complex UI elements like character models. Infinite animation loops in tests can also cause unhandled pending timer exceptions.
+**Action:** Always extract the static parts of an animated widget tree and pass them via the `child` parameter of `AnimatedBuilder`. This ensures the static content is only built once, saving precious CPU cycles on every frame. For tests, mock or disable infinite timer loops using `const bool.fromEnvironment('FLUTTER_TEST', defaultValue: false)`.
