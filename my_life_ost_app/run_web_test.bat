@@ -18,8 +18,10 @@ call flutter pub get
 echo.
 echo [INFO] Starting the Flutter app in Chrome for quick preview...
 echo [INFO] Note: Some features like native iOS widgets will not work in the web preview.
+echo [INFO] API keys should be passed via --dart-define.
+echo [INFO] Edit this script to add your real keys for testing.
 echo.
 
-call flutter run -d chrome
+call flutter run -d chrome --dart-define=GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE --dart-define=MUSIC_API_KEY=YOUR_MUSIC_API_KEY_HERE
 
 pause
