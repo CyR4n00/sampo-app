@@ -1,0 +1,3 @@
+## 2024-07-07 - Empty States & RenderFlex on Small Screens
+**Learning:** Using `Spacer()` to fill empty spaces in a Flutter column when a dynamic list is empty can lead to UX and layout issues. Specifically, if an empty state takes up more room or the screen size shrinks, it may trigger a `RenderFlex` overflow.
+**Action:** Always wrap empty state widgets inside an `Expanded(child: SingleChildScrollView(...))` to ensure they can gracefully handle small viewports without overflowing, while simultaneously providing an informative empty state instead of just blank space.
