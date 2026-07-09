@@ -1,0 +1,3 @@
+## 2026-07-09 - Prevent test overflows in empty states & Semantic enhancements
+**Learning:** Wrapping scrollable or expandable UI elements like empty states in a `SingleChildScrollView` prevents `RenderFlex` layout overflow errors during Flutter widget testing on small viewports. Avoiding `Spacer()` in these areas helps. Additionally, disabled interactive elements become much more accessible when their `Tooltip` explains why they are disabled, and informational loading/icon widgets benefit from `semanticsLabel`/`semanticLabel`.
+**Action:** Use `SingleChildScrollView` for empty states that might overflow in test viewports and always add semantic labels to loading indicators and icons to improve accessibility.
