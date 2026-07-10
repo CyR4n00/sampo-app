@@ -1,0 +1,4 @@
+## 2024-07-10 - Secure API Key Handling via Compile-time Variables
+**Vulnerability:** Hardcoded API keys (`YOUR_GEMINI_API_KEY_HERE`, `YOUR_MUSIC_API_KEY_HERE`) were found directly in the Dart source code (`lib/main.dart`). This risks exposing secrets if the source code or binary is decompiled or pushed to a public repository.
+**Learning:** Hardcoding secrets is a common but dangerous pattern. Flutter provides a secure alternative by using `String.fromEnvironment()` to load keys at compile-time via the `--dart-define` flag, keeping them out of the source tree.
+**Prevention:** Never hardcode secrets in source code. Always use `String.fromEnvironment()` for compile-time constants or a secure key management solution for runtime secrets, passing them during the build process.
