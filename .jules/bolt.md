@@ -1,0 +1,3 @@
+## 2024-07-11 - AnimatedBuilder Rebuild Optimization
+**Learning:** Calling a method (like `_buildCharacterBody()`) directly inside `AnimatedBuilder`'s builder function causes the entire subtree to unnecessarily rebuild on every animation frame (e.g., 60 times a second), even if its internal state hasn't changed.
+**Action:** Extract the static, unchanging parts of the animated widget tree and pass them via the `child` parameter of `AnimatedBuilder`. Then, use the `child` argument within the builder function to apply only the animation transformation, preventing needless rebuilds.
