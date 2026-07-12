@@ -62,9 +62,10 @@ class _HomePageState extends State<HomePage> {
   bool isGeneratingMusic = false;
   bool isGeneratingVideo = false;
 
+  // 🛡️ Sentinel: Load API keys securely at compile time to prevent hardcoding secrets
   final aiGenerator = AiMusicGenerator(
-    geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE',
-    musicApiKey: 'YOUR_MUSIC_API_KEY_HERE'
+    geminiApiKey: const String.fromEnvironment('GEMINI_API_KEY', defaultValue: ''),
+    musicApiKey: const String.fromEnvironment('MUSIC_API_KEY', defaultValue: '')
   );
   final videoGenerator = VideoGenerator();
 
