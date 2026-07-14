@@ -1,0 +1,3 @@
+## 2024-07-14 - AnimatedBuilder Rebuild Optimization
+**Learning:** In Flutter, using `AnimatedBuilder` without passing the static parts of the widget tree via the `child` parameter causes those static parts to be needlessly rebuilt on every frame of the animation, which can lead to performance bottlenecks, especially for complex widget trees.
+**Action:** Always extract static parts of animated widget trees and pass them via the `child` parameter of `AnimatedBuilder` to prevent needless frame-by-frame rebuilds.
