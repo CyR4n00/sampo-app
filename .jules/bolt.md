@@ -1,0 +1,3 @@
+## 2024-07-16 - Flutter AnimatedBuilder Rebuild Optimization
+**Learning:** In Flutter, `AnimatedBuilder` rebuilds its entire `builder` function on every animation tick. If the widget tree inside the builder contains static parts, they will be needlessly rebuilt, causing a significant performance drain, especially for continuous animations like breathing/floating.
+**Action:** Always extract the static parts of an animated widget tree and pass them via the `child` parameter of `AnimatedBuilder`. This ensures the static part is built only once and reused across animation frames, vastly reducing the rendering overhead.
