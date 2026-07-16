@@ -1,0 +1,4 @@
+## 2024-07-16 - Prevent hardcoded API Keys in Flutter Apps
+**Vulnerability:** API keys (Gemini and MusicGen) were hardcoded as placeholder strings in the source code, which could lead to accidental exposure if real keys are committed.
+**Learning:** Flutter applications compile code into binary, but strings can often still be extracted. Furthermore, having keys in source code files increases the risk of them ending up in version control.
+**Prevention:** Use `const String.fromEnvironment('API_KEY', defaultValue: '')` to inject secrets at compile time using the `--dart-define` flag. This avoids storing secrets in the repository entirely.
