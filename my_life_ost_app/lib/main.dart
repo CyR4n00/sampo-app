@@ -236,7 +236,20 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.sentiment_neutral, size: 48, color: Colors.grey.shade400, semanticLabel: '記録なし'),
+                          const SizedBox(height: 16),
+                          Text('上のボタンから今の気分を選んでね', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade500)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -274,12 +287,15 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                Tooltip(
+                  message: todayEmotions.isNotEmpty ? 'OSTを生成します' : '気分を1つ以上記録すると生成できます',
+                  child: ElevatedButton(
+                    onPressed: todayEmotions.isNotEmpty ? generateOST : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    ),
+                    child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ],
               const SizedBox(height: 30),
