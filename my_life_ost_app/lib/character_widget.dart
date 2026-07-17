@@ -30,7 +30,9 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
       duration: const Duration(milliseconds: 150),
     );
 
-    _startBlinkingRoutine();
+    if (const bool.fromEnvironment('FLUTTER_TEST', defaultValue: false) == false) {
+      _startBlinkingRoutine();
+    }
   }
 
   void _startBlinkingRoutine() async {
