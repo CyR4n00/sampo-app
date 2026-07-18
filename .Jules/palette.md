@@ -1,0 +1,3 @@
+## 2026-07-18 - Empty States and Disabled Buttons Context
+**Learning:** Users can get stuck when faced with a disabled button (like 'Generate OST' when no emotions are recorded) or a completely blank space where a list usually goes. Using Spacer() for empty lists causes layout issues and provides no guidance, and a disabled button without explanation causes confusion.
+**Action:** For lists that can be empty, always provide an informative empty state wrapped in `SingleChildScrollView` (to prevent RenderFlex overflow on small screens). Always add a `Tooltip` explaining why interactive elements are currently disabled.
