@@ -1,0 +1,3 @@
+## 2024-07-24 - Flutter AnimatedBuilder Child Optimization
+**Learning:** In Flutter, `AnimatedBuilder` rebuilds its `builder` function on every tick of the animation (e.g., 60fps). If complex static widget trees (like `_buildCharacterBody()`) are called within the `builder`, they are unnecessarily rebuilt every frame, leading to CPU overhead.
+**Action:** Always extract static parts of the animated widget tree and pass them via the `child` parameter of `AnimatedBuilder`. Then, use this pre-built `child` within the `builder` function to only apply the animation transformations, preventing needless frame-by-frame rebuilds of the static content.
