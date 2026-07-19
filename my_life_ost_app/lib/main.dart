@@ -63,8 +63,8 @@ class _HomePageState extends State<HomePage> {
   bool isGeneratingVideo = false;
 
   final aiGenerator = AiMusicGenerator(
-    geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE',
-    musicApiKey: 'YOUR_MUSIC_API_KEY_HERE'
+    geminiApiKey: const String.fromEnvironment('GEMINI_API_KEY', defaultValue: 'YOUR_GEMINI_API_KEY_HERE'),
+    musicApiKey: const String.fromEnvironment('MUSIC_API_KEY', defaultValue: 'YOUR_MUSIC_API_KEY_HERE')
   );
   final videoGenerator = VideoGenerator();
 
