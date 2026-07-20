@@ -13,17 +13,16 @@ iPhone用のアプリ（.ipa）を作るにはクラウドサービス（Codemag
 * **Gemini API Key**: [Google AI Studio](https://aistudio.google.com/) から無料で取得できます。
 
 ### 2. APIキーの設定
-`lib/main.dart` の50行目付近にある以下の部分に、取得したGeminiのAPIキーを入力して上書き保存してください。
+ソースコードにAPIキーを直接書き込むのはセキュリティ上危険です。
+コマンドプロンプトやターミナルを開き、以下のコマンドで起動バッチファイルを実行する際に引数としてAPIキーを渡してください。
 
-```dart
-  final aiGenerator = AiMusicGenerator(
-    geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE', // <-- ここをご自身のキーに書き換える
-    musicApiKey: 'YOUR_MUSIC_API_KEY_HERE'
-  );
+```bat
+run_web_test.bat --dart-define=GEMINI_API_KEY=あなたのGeminiAPIキー --dart-define=MUSIC_API_KEY=あなたのMusicAPIキー
 ```
 
 ### 3. 起動バッチファイルの実行
-フォルダの中にある **`run_web_test.bat`** というファイルをダブルクリックしてください。
+フォルダの中にある **`run_web_test.bat`** というファイルをダブルクリックしても起動できます。
+※その場合、APIキーが渡されないため、AI機能の一部が動作しない可能性があります。
 黒い画面（コマンドプロンプト）が立ち上がり、自動的にパッケージをダウンロードした後、**Chromeブラウザ上でアプリが起動**します！
 
 *(※Webプレビュー版では、OSの機能を使う「Instagramシェア」や「ホームウィジェット」は動作しませんが、キャラクターの動きやOST生成のプロンプト出力は確認できます)*
