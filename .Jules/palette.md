@@ -1,0 +1,3 @@
+## 2024-07-21 - Helpful Empty States and Tooltips
+**Learning:** Users can feel lost when interacting with an initially empty list or a disabled button without an explanation. Leaving empty list states completely blank or providing generic UI structures degrades the UX. Similarly, an unexplained disabled button blocks forward momentum.
+**Action:** Always provide an informative empty state wrapped in SingleChildScrollView (to prevent flex layout errors) and guide the user on what action to take next. Additionally, conditionally use tooltips to explain why a primary action is disabled, avoiding blank tooltips.
