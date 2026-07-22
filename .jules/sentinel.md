@@ -1,0 +1,1 @@
+## 2026-07-22 - Hardcoded API Keys\n**Vulnerability:** Hardcoded API keys found in codebase.\n**Learning:** API keys should not be hardcoded in the codebase, even in dummy form, as they can be accidentally replaced with real ones and committed.\n**Prevention:** Use `String.fromEnvironment` to securely pass API keys at compile time via `--dart-define`.
