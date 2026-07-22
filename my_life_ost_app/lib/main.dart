@@ -236,7 +236,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20.0),
+                        child: Text(
+                          '上のボタンから今の気分を記録してみましょう',
+                          style: TextStyle(color: Colors.black45),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -274,13 +286,24 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
-                  ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                ),
+                todayEmotions.isNotEmpty
+                    ? ElevatedButton(
+                        onPressed: generateOST,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF8B93FF),
+                        ),
+                        child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      )
+                    : Tooltip(
+                        message: '気分を1つ以上記録してください',
+                        child: ElevatedButton(
+                          onPressed: null,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.grey.shade300,
+                          ),
+                          child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                        ),
+                      ),
               ],
               const SizedBox(height: 30),
             ],

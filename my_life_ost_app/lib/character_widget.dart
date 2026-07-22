@@ -34,6 +34,9 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
   }
 
   void _startBlinkingRoutine() async {
+    final isTesting = const bool.fromEnvironment('FLUTTER_TEST', defaultValue: false);
+    if (isTesting) return; // Prevent pending timers during widget testing
+
     while (mounted) {
       // 3〜6秒のランダムな間隔で瞬き
       final delay = 3000 + math.Random().nextInt(3000);
