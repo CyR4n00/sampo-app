@@ -1,0 +1,3 @@
+## 2024-07-24 - Empty State & Disabled Button Tooltip
+**Learning:** In Flutter, it's important to wrap empty states with `SingleChildScrollView` to prevent `RenderFlex` overflow errors on small viewports, especially when replacing standard fillers like `Spacer()`. Additionally, providing clear feedback on disabled interactive elements via `Tooltip` (or conditional helper text) improves accessibility and usability.
+**Action:** When refactoring empty lists to display descriptive empty states, ensure the container handles overflow gracefully. Always provide an explanatory message on disabled buttons using Tooltip so users understand why the action is restricted.
