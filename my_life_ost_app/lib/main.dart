@@ -178,12 +178,13 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 20),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 20),
               Center(child: AnimatedCharacter(mood: _currentMood)),
               const SizedBox(height: 16),
 
@@ -219,24 +220,28 @@ class _HomePageState extends State<HomePage> {
               if (todayEmotions.isNotEmpty) ...[
                 const Text('今日の記録', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black45)),
                 const SizedBox(height: 8),
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-                    child: ListView.separated(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: todayEmotions.length,
-                      separatorBuilder: (context, index) => const Divider(color: Color(0xFFF0F0F0)),
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4.0),
-                          child: Text(todayEmotions[index], style: const TextStyle(fontSize: 15, color: Color(0xFF4A4A4A))),
-                        );
-                      },
-                    ),
+                Container(
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: const EdgeInsets.all(16),
+                    itemCount: todayEmotions.length,
+                    separatorBuilder: (context, index) => const Divider(color: Color(0xFFF0F0F0)),
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4.0),
+                        child: Text(todayEmotions[index], style: const TextStyle(fontSize: 15, color: Color(0xFF4A4A4A))),
+                      );
+                    },
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  alignment: Alignment.center,
+                  child: const Text('気分を選択して今日のOSTを作ろう！', style: TextStyle(color: Colors.black45, fontSize: 16)),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -274,16 +279,20 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                Tooltip(
+                  message: todayEmotions.isNotEmpty ? '今日の気分からOSTを生成します' : 'まずは気分を選択してください',
+                  child: ElevatedButton(
+                    onPressed: todayEmotions.isNotEmpty ? generateOST : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    ),
+                    child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ],
               const SizedBox(height: 30),
             ],
+            ),
           ),
         ),
       ),
