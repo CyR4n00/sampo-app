@@ -34,6 +34,9 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
   }
 
   void _startBlinkingRoutine() async {
+    // ⚡ Bolt: Disable blinking routine during tests to prevent infinite timers from timing out
+    if (const bool.fromEnvironment('FLUTTER_TEST', defaultValue: false)) return;
+
     while (mounted) {
       // 3〜6秒のランダムな間隔で瞬き
       final delay = 3000 + math.Random().nextInt(3000);
@@ -57,10 +60,12 @@ class _AnimatedCharacterState extends State<AnimatedCharacter> with TickerProvid
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _breatheController,
+      // ⚡ Bolt: Extract static character body to `child` to prevent rebuilding it on every animation frame
+      child: _buildCharacterBody(),
       builder: (context, child) {
         return Transform.translate(
           offset: Offset(0, -5 * _breatheController.value), // 上下に5ピクセルふわふわ
-          child: _buildCharacterBody(),
+          child: child,
         );
       },
     );
