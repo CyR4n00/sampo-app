@@ -1,0 +1,3 @@
+## 2024-05-24 - AnimatedBuilder Static Child Extraction
+**Learning:** By default, Flutter's `AnimatedBuilder` will rebuild its entire widget tree on every tick of the animation. If the builder contains a large or complex widget tree that is essentially static (meaning its properties don't depend on the animation value), this causes unnecessary CPU overhead and can lead to janky animations, especially on lower-end devices.
+**Action:** Always extract the static portion of the widget tree (the parts that do not depend on `animation.value`) and pass it via the `child` parameter to `AnimatedBuilder`. Then, in the `builder` function, use the provided `child` argument instead of re-instantiating the static widgets.
