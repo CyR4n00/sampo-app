@@ -1,0 +1,3 @@
+## 2024-07-28 - Empty States and Conditional Tooltips in Flutter
+**Learning:** In Flutter, wrapping a widget in a `Tooltip` with an empty string (`''`) message can cause exceptions or render empty black squares on hover/long-press. Furthermore, using a raw `Spacer()` for empty states can cause `RenderFlex` overflow errors on small devices.
+**Action:** Always conditionally render the `Tooltip` widget only when a valid message string is present, or split the logic to avoid empty string messages. Use `Expanded` + `SingleChildScrollView` for empty states to gracefully handle scrolling on smaller viewports and provide semantic guidance.
