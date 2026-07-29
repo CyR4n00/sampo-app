@@ -236,7 +236,16 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 40.0),
+                        child: Text('まだ記録がありません。\n今の気分を教えてください！', textAlign: TextAlign.center, style: TextStyle(color: Colors.black45)),
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -244,7 +253,7 @@ class _HomePageState extends State<HomePage> {
               if (isGeneratingMusic)
                  const Center(child: Column(
                    children: [
-                     CircularProgressIndicator(color: Color(0xFF8B93FF)),
+                     CircularProgressIndicator(color: Color(0xFF8B93FF), semanticsLabel: '曲を生成中'),
                      SizedBox(height: 16),
                      Text('曲を生成しています...\n（1日の思い出を編み込み中）', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54))
                    ],
@@ -265,7 +274,7 @@ class _HomePageState extends State<HomePage> {
                           TextButton.icon(onPressed: openMusicUrl, icon: const Icon(Icons.play_circle_fill, color: Color(0xFF8B93FF)), label: const Text('聴く', style: TextStyle(color: Color(0xFF8B93FF)))),
                           ElevatedButton.icon(
                             onPressed: isGeneratingVideo ? null : createAndShareVideo,
-                            icon: isGeneratingVideo ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Icon(Icons.ios_share),
+                            icon: isGeneratingVideo ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white, semanticsLabel: 'ビデオを作成中')) : const Icon(Icons.ios_share),
                             label: Text(isGeneratingVideo ? '作成中...' : 'シェア'),
                           ),
                         ],
@@ -274,12 +283,15 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                Tooltip(
+                  message: todayEmotions.isNotEmpty ? 'OSTを生成します' : '気分を記録するとOSTを生成できます',
+                  child: ElevatedButton(
+                    onPressed: todayEmotions.isNotEmpty ? generateOST : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    ),
+                    child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ],
               const SizedBox(height: 30),
