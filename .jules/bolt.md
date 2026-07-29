@@ -1,0 +1,3 @@
+## 2024-07-29 - Prevent unnecessary frame-by-frame rebuilds in AnimatedBuilder
+**Learning:** In Flutter, using functions or complex widget subtrees inside the `builder` callback of an `AnimatedBuilder` causes them to rebuild on every animation frame (e.g., 60 times a second), which can lead to performance bottlenecks, especially for static subtrees like character bodies.
+**Action:** Always extract static or non-animating parts of the widget tree and pass them to the `child` parameter of `AnimatedBuilder`. Then, reference that `child` within the `builder` callback to ensure it is only built once and reused across animation frames.
