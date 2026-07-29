@@ -20,6 +20,13 @@ echo [INFO] Starting the Flutter app in Chrome for quick preview...
 echo [INFO] Note: Some features like native iOS widgets will not work in the web preview.
 echo.
 
-call flutter run -d chrome
+if exist secrets.bat (
+    echo [INFO] Loading API keys from secrets.bat...
+    call secrets.bat
+) else (
+    echo [WARNING] secrets.bat not found. Please create one based on README.md instructions.
+)
+
+call flutter run -d chrome --dart-define=GEMINI_API_KEY="%GEMINI_API_KEY%" --dart-define=MUSIC_API_KEY="%MUSIC_API_KEY%"
 
 pause
