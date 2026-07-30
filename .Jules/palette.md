@@ -1,0 +1,3 @@
+## 2024-05-24 - Handle Empty States and Disabled Buttons Gracefully
+**Learning:** In Flutter layouts with conditional rendering (like empty lists), using `Spacer()` can cause `RenderFlex` overflow errors during tests or on smaller screens, and leaves the user without guidance. Disabled buttons without explanation can be confusing.
+**Action:** Replace `Spacer()` empty states with a helpful instructional message wrapped in `SingleChildScrollView`. Always provide context for disabled interactive elements by wrapping them in a `Tooltip` with a descriptive message.

@@ -236,7 +236,17 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                const Spacer(),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Text(
+                        'まだ記録がありません。\n上のボタンから今の気分を選んでみましょう！',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.black45),
+                      ),
+                    ),
+                  ),
+                ),
               ],
 
               const SizedBox(height: 20),
@@ -244,7 +254,10 @@ class _HomePageState extends State<HomePage> {
               if (isGeneratingMusic)
                  const Center(child: Column(
                    children: [
-                     CircularProgressIndicator(color: Color(0xFF8B93FF)),
+                     CircularProgressIndicator(
+                       color: Color(0xFF8B93FF),
+                       semanticsLabel: 'OST生成中',
+                     ),
                      SizedBox(height: 16),
                      Text('曲を生成しています...\n（1日の思い出を編み込み中）', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54))
                    ],
@@ -255,7 +268,7 @@ class _HomePageState extends State<HomePage> {
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4))]),
                   child: Column(
                     children: [
-                      const Icon(Icons.music_note_rounded, size: 40, color: Color(0xFF8B93FF)),
+                      const Icon(Icons.music_note_rounded, size: 40, color: Color(0xFF8B93FF), semanticLabel: '音楽が完成しました'),
                       const SizedBox(height: 8),
                       const Text('🎉 あなたのOSTが完成しました', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: 16),
@@ -265,7 +278,7 @@ class _HomePageState extends State<HomePage> {
                           TextButton.icon(onPressed: openMusicUrl, icon: const Icon(Icons.play_circle_fill, color: Color(0xFF8B93FF)), label: const Text('聴く', style: TextStyle(color: Color(0xFF8B93FF)))),
                           ElevatedButton.icon(
                             onPressed: isGeneratingVideo ? null : createAndShareVideo,
-                            icon: isGeneratingVideo ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Icon(Icons.ios_share),
+                            icon: isGeneratingVideo ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white, semanticsLabel: 'ビデオ作成中')) : const Icon(Icons.ios_share, semanticLabel: 'シェア'),
                             label: Text(isGeneratingVideo ? '作成中...' : 'シェア'),
                           ),
                         ],
@@ -274,12 +287,15 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ] else ...[
-                ElevatedButton(
-                  onPressed: todayEmotions.isNotEmpty ? generateOST : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                Tooltip(
+                  message: todayEmotions.isNotEmpty ? '今日を締めくくるOSTを生成します' : 'まずは気分を選択してください',
+                  child: ElevatedButton(
+                    onPressed: todayEmotions.isNotEmpty ? generateOST : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: todayEmotions.isNotEmpty ? const Color(0xFF8B93FF) : Colors.grey.shade300,
+                    ),
+                    child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
-                  child: const Text('今日を締めくくる（OST生成）', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ],
               const SizedBox(height: 30),
