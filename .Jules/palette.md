@@ -1,0 +1,3 @@
+## 2024-07-31 - Safe Tooltip Pattern & Empty State Layout
+**Learning:** In Flutter, passing an empty string to a `Tooltip` or rendering it when a parent is unconditionally disabled can cause empty black squares on hover or exceptions. Also, `Spacer()` elements can cause `RenderFlex` overflow errors on small screens when placed above fixed height elements.
+**Action:** Always conditionally render `Tooltip` (e.g. `if (isEmpty) Tooltip(...) else ...`) rather than rendering it unconditionally with empty strings. Furthermore, wrap empty states in `SingleChildScrollView` rather than using `Spacer()` to gracefully handle smaller viewports.
